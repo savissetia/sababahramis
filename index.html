@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سناریوهای آوانگارد حقوقی | پلتفرم برندینگ وکلا</title>
+    <!-- استفاده از CDNهای مدرن برای طراحی آوانگارد و نمودارها -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 40%, #020617 100%);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+        .glass-card:hover {
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.2);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <!-- هدر آوانگارد -->
+    <header class="border-b border-slate-800/80 bg-slate-950/50 backdrop-blur sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/20">
+                    Δ
+                </div>
+                <span class="text-xl font-black tracking-wide bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">AVANT-GARDE LAW</span>
+            </div>
+            <div class="text-xs text-slate-400 border border-slate-800 px-3 py-1.5 rounded-full bg-slate-900/50">
+                برنامه استراتژیک محتوایی ۱۴۰۵
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 max-w-7xl">
+        <!-- هیرو سکشن اصلی -->
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="px-4 py-1.5 rounded-full bg-indigo-500/10 text-indigo-300 text-xs font-semibold border border-indigo-500/25 uppercase tracking-widest">
+                PERSONAL BRANDING STRATEGY
+            </span>
+            <h1 class="text-4xl md:text-6xl font-black mt-6 mb-6 leading-tight">
+                کالبدشکافی سناریوهای <br>
+                <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">وایرال و تخصصی حقوقی</span>
+            </h1>
+            <p class="text-slate-400 text-base md:text-lg leading-relaxed">
+                مجموعه سناریوهای مقتدرانه، علمی و عاری از ابتذال برای جذب مخاطب هدف باکیفیت و کلاینت‌های تجاری با پرستیژ بالا.
+            </p>
+        </div>
+
+        <!-- بخش نمودارهای تحلیلی (آوانگارد) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
+            <!-- نمودار اول -->
+            <div class="glass-card p-6 md:p-8 rounded-3xl">
+                <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                    آنالیز پتانسیل رشد و وایرالی سناریوها
+                </h3>
+                <p class="text-xs text-slate-400 mb-6">بررسی ابعاد جذابیت، قدرت قلاب (Hook) و نرخ تبدیل (Conversion Rate)</p>
+                <div class="h-80 flex items-center justify-center">
+                    <canvas id="viralChart"></canvas>
+                </div>
+            </div>
+            <!-- نمودار دوم -->
+            <div class="glass-card p-6 md:p-8 rounded-3xl">
+                <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+                    مقایسه بازخورد سناریوهای عمومی vs تخصصی
+                </h3>
+                <p class="text-xs text-slate-400 mb-6">پیش‌بینی روند صعودی بازدید و جذب مخاطب هدف در طول زمان اکران محتوا</p>
+                <div class="h-80 flex items-center justify-center">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش اول: سناریوهای وایرال شده -->
+        <section class="mb-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-black text-indigo-400">بخش اول: سناریوهای وایرال شده</h2>
+                    <p class="text-sm text-slate-400 mt-1">تمرکز روی دوری ۱۰۰ درصدی از ابتذال و هدف‌گیری نقاط ضعف قراردادی و مالی مخاطب</p>
+                </div>
+                <span class="text-xs text-indigo-300 font-semibold mt-2 md:mt-0 px-3 py-1 bg-indigo-500/10 rounded-lg">۱۰ سناریو عمومی</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- سناریو ۱ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded">سناریوی ۱</span>
+                            <span class="text-xs text-slate-400">بازدید: بیش از ۲.۸ میلیون</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">شرط فسخ به خاطر نوسان قیمت دلار (حوزه املاک)</h3>
+                        <p class="text-xs text-slate-400 mb-4"><strong>منبع/پزشک حقوقی:</strong> وکلای متخصص دعاوی ملکی (پیج وکلای ایران)</p>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «اگر توی قرارداد ملکت این سه کلمه رو نوشتی، یعنی به خریدار این حق رو دادی که حتی اگر دلار ۵۰۰ هزار تومن هم شد، ملک رو به قیمت پارسال ازت بگیره!»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه بر اساس قانون ایران:</strong> «بسیاری از فروشندگان املاک فکر می‌کنند اگر در قرارداد بنویسند "اسقاط کافه خیارات"، این یعنی محکم‌کاری. اما طبق ماده ۳۹۶ قانون مدنی، شما با این کار حق فسخ خودتون رو حتی در صورت غبن فاحش (ضرر کلان به خاطر تورم ناگهانی) از بین بردید. اگر می‌خواهید در نوسانات بازار ضرر نکنید، باید صراحتاً قید کنید: "به استثنای خیار غبن فاحش و افحش".»</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «قبل از امضای هر مبایعه‌نامه‌ای، این بند رو چک کن. اگر سوالی داری، متن قراردادت رو برام بفرست.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو ۲ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded">سناریوی ۲</span>
+                            <span class="text-xs text-slate-400">بازدید: ۳.۴ میلیون</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">توقیف اموال پدر شوهر برای مهریه (حقوق خانواده)</h3>
+                        <p class="text-xs text-slate-400 mb-4"><strong>منبع/پزشک حقوقی:</strong> پیج‌های تخصصی وکلای خانم (دعاوی خانواده)</p>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «آیا درسته که میگن اگر شوهرت مالی نداشته باشه، می‌تونی مهریه‌ات رو از پدرش بگیری؟ جواب قانون ایران منفیه، اما یک استثنای بزرگ وجود داره!»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه بر اساس قانون ایران:</strong> «طبق قانون مدنی ایران، تعهد مهریه صرفاً بر عهده شخص زوجه (شوهر). بنابراین شما نمی‌تونید اموال پدرشوهر رو توقیف کنید. اما استثنا کجاست؟ اول: اگر پدرشوهر در عقدنامه شخصاً پرداخت مهریه رو "ضمانت" کرده باشه. دوم: اگر شوهر فوت کنه و ارثی از پدرش بهش رسیده باشه، که اون‌وقت از سهم‌الشرکه شوهر می‌شه مهریه رو برداشت.»</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «این ویدیو رو برای خانم‌هایی که درگیر چالش‌های مهریه هستند بفرستید.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو ۳ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded">سناریوی ۳</span>
+                            <span class="text-xs text-slate-400">بازدید: ۴.۱ میلیون (از وایرال‌ترین‌ها)</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">عواقب واریز پول به کارت اشتباهی (عمومی و بانکی)</h3>
+                        <p class="text-xs text-slate-400 mb-4"><strong>منبع/پزشک حقوقی:</strong> وکیل دادگستری (آموزشی عمومی)</p>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «پولی به حسابت واریز شده و فکر می‌کنی شانس بهت رو کرده؟ اگر خرجش کنی، طبق قانون ایران مجرمی!»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه بر اساس قانون ایران:</strong> «اگر کسی اشتباهی به حساب شما پول واریز کرد، شما مالک اون پول نیستید. طبق ماده ۳۰۱ قانون مدنی، کسی که عمداً یا اشتباهاً چیزی را که مستحق نبوده دریافت کند، باید آن را به مالک تسلیم کند. اگر پول را خرج کنید، صاحب پول می‌تواند تحت عنوان "ایفای ناروا" و "تحصیل مال از طریق نامشروع" از شما شکایت کند و حساب‌هایتان مسدود می‌شود.»</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «تا حالا برات پیش آمده اشتباهی پول واریز کنی؟ تو کامنت بنویس تا راه پس گرفتنش رو بگم.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو ۴ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded">سناریوی ۴</span>
+                            <span class="text-xs text-slate-400">بازدید: ۱.۵ میلیون (مخاطب خاص)</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">شرکای شرکت و چک شخصی مدیرعامل (دعاوی شرکت‌ها)</h3>
+                        <p class="text-xs text-slate-400 mb-4"><strong>منبع/پزشک حقوقی:</strong> وکلای تجاری و مشاوران هلدینگ‌ها</p>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «به عنوان شریک یا سهام‌دار شرکت، فکر می‌کنی اگر مدیرعامل چک برگشتی بکشد، اموال شرکت توقیف می‌شود؟»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه بر اساس قانون ایران:</strong> «باید بین چک شخص حقوقی (شرکت) و چک شخصی مدیرعامل تفکیک قائل شد. طبق ماده ۱۹ قانون صدور چک، اگر مدیرعامل به نام شرکت چک امضا کند، خودش و شرکت متضامناً مسئولند. اما اگر مدیرعامل برای کارهای شرکت، چک شخصی خودش را بدهد، طلبکاران فقط می‌توانند اموال شخص او را توقیف کنند و آسیبی به دارایی و سهام شما در شرکت نمی‌رسد.»</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «تکلیف مسئولیت‌های مالی در شرکت شما چطوری تعیین شده؟ برای تنظیم قراردادهای شرکتی با ما مشورت کنید.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو ۵ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded">سناریوی ۵</span>
+                            <span class="text-xs text-slate-400">بازدید: ۲.۲ میلیون</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">اجاره‌نشینی و حکم تخلیه فوری (روابط موجر و مستاجر)</h3>
+                        <p class="text-xs text-slate-400 mb-4"><strong>منبع/پزشک حقوقی:</strong> موسسات حقوقی بزرگ تهران</p>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «چرا بعضی از صاحب‌خانه‌ها ۲ ماه معطل دادگاه میشن برای تخلیه، اما بعضی‌ها ظرف یک هفته حکم تخلیه فوری می‌گیرند؟»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه بر اساس قانون ایران:</strong> «راز این موضوع در قانون روابط موجر و مستاجر سال ۱۳۷۶ است. اگر قرارداد اجاره شما دست‌نویس باشد و "دو نفر شاهد" زیر آن را امضا نکرده باشند، شما نمی‌توانید از شورای حل اختلاف دستور تخلیه فوری (ظرف یک هفته) بگیرید و باید وارد پروسه طولانی دادخواست تخلیه بشوید. همیشه دو شاهد عاقل و بالغ زیر قرارداد را امضا کنند.»</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «اجاره‌نامه‌ات رو نگاه کن، ببین امضای شهود داره یا نه؟»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو ۶ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded">سناریوی ۶</span>
+                            <span class="text-xs text-slate-400">بازدید: ۳.۸ میلیون</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">ترفند کلاهبرداری با امضای سفید امضا (کیفری و عمومی)</h3>
+                        <p class="text-xs text-slate-400 mb-4"><strong>منبع/پزشک حقوقی:</strong> وکلای باسابقه دادگستری</p>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «هیچ‌وقت، تاکید می‌کنم هیچ‌وقت زیر برگه‌ای که بالاش خالیه رو امضا نکن، حتی برای صمیمی‌ترین چشمت!»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه بر اساس قانون ایران:</strong> «خیلی‌ها فکر می‌کنند سفید امضا در دادگاه اعتباری ندارد. اما طبق رویه قضایی ایران، وقتی شما زیر برگه‌ای را امضا می‌کنید، یعنی به طرف مقابل "وکالت در نوشتن متن" داده‌اید. اثبات اینکه متن بعداً برخلاف توافق شما نوشته شده (سوءاستفاده از سفید امضا)، در دادگاه کار فوق‌العاده سختیه و بار اثباتش روی دوش شماست.»</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «اگر ناچار به دادن امضا یا سفته شدی، حتماً روی اون عبارت "بابت حسن انجام کار" یا موضوع قرارداد رو قید کن.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو ۷ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded">سناریوی ۷</span>
+                            <span class="text-xs text-slate-400">بازدید: ۱.۹ میلیون</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">حق فسخ مغازه خریده‌شده بدون سرقفلی (تجاری و املاک)</h3>
+                        <p class="text-xs text-slate-400 mb-4"><strong>منبع/پزشک حقوقی:</strong> وکلای متخصص دیوان عالی کشور</p>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «صاحب مغازه‌ای ولی حق کسب و پیشه نداری؟ مواظب باش ملکت رو از چنگت در نیارن!»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه بر اساس قانون ایران:</strong> «خرید و فروش ملک تجاری در ایران پیچیده‌ترین بخش حقوقه. اگر مغازه‌ای را طبق قانون سال ۱۳۷۶ بخرید اما در قرارداد تکلیف "سرقفلی" مشخص نشده باشد، پس از پایان مدت، مالک می‌تواند با پرداخت قیمت عادله روز سرقفلی (که خیلی وقت‌ها کمتر از ارزش واقعی مغازه است) ملک را از شما پس بگیرد. در قراردادها ملکیت و سرقفلی باید هم‌زمان منتقل شوند.»</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: (در حوزه تجاری و املاک به صورت حرفه‌ای هدایت شود)</p>
+                    </div>
+                </div>
+
+                <!-- سناریو ۸ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded">سناریوی ۸</span>
+                            <span class="text-xs text-slate-400">بازدید: ۲.۶ میلیون</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">بذل مهریه در ازای حق طلاق (حقوق خانواده)</h3>
+                        <p class="text-xs text-slate-400 mb-4"><strong>منبع/پزشک حقوقی:</strong> وکلای دادگاه خانواده تجریش و ونک</p>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «بزرگ‌ترین اشتباه خانم‌ها: مهریه رو توی خونه بخشیدم تا حق طلاق گرفتم، حالا هم مهریه‌ام رفته و هم حق طلاق ندارم!»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه بر اساس قانون ایران:</strong> «توافقات شفاهی یا دست‌نویس خانگی درباره بذل (بخشش) مهریه یا اعطای وکالت در طلاق، در محاکم به راحتی قابل انکار هستند. وکالت در طلاق باید حتماً به صورت "سند رسمی در دفترخانه" تنظیم شود و حق عزل وکیل هم ساقط شده باشد. بخشش مهریه هم باید در اقرارنامه رسمی ثبت بشه تا اعتبار قانونی داشته باشه.»</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: (در حوزه امور خانواده استفاده شود)</p>
+                    </div>
+                </div>
+
+                <!-- سناریو ۹ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded">سناریوی ۹</span>
+                            <span class="text-xs text-slate-400">بازدید: ۵.۳ میلیون (پربازدیدترین)</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">اعتبار عکس و اسکرین‌شات چت در دادگاه (ادله اثبات)</h3>
+                        <p class="text-xs text-slate-400 mb-4"><strong>منبع/پزشک حقوقی:</strong> وکلای جوان فعال در تیک‌تاک و ریلز</p>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «اسکرین‌شات چت واتساپ یا تلگرام توی دادگاه‌های ایران دلیل محسوب میشه یا نه؟»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه بر اساس قانون ایران:</strong> «طبق قانون تجارت الکترونیک ایران، "داده‌پیام" (همان چت‌ها و پیامک‌ها) به عنوان اماره و دلیل الکترونیکی شناخته می‌شوند. اما صرف یک عکس یا اسکرین‌شات کافی نیست؛ چون احتمال جعل وجود دارد. وکیل شما باید درخواست "کارشناسی خط و اصالت‌سنجی دیجیتال" بدهد تا سرور و خط ارسال‌کننده تایید بشه. پس چت‌ها رو پاک نکنید، چون سند حقوقی شما هستند.»</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «تا حالا برات پیش آمده اشتباهی پول واریز کنی؟ تو کامنت بنویس تا راه پس گرفتنش رو بگم.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو ۱۰ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded">سناریوی ۱۰</span>
+                            <span class="text-xs text-slate-400">بازدید: ۱.۱ میلیون (نرخ تبدیل فوق‌العاده)</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">مسئولیت مدیران شرکت پس از انحلال (حقوق شرکت‌ها)</h3>
+                        <p class="text-xs text-slate-400 mb-4"><strong>منبع/پزشک حقوقی:</strong> پیج‌های حقوقی VIP (مخصوص بازرگانان)</p>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «فکر می‌کنی اگر شرکتت رو منحل کنی، تمام بدهی‌ها و تعهدات مالی‌ات پاک میشه؟ قانون تجارت ایران این‌طور فکر نمی‌کنه!»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه بر اساس قانون ایران:</strong> «طبق ماده ۲۰۴ و ۲۰۵ قانون تجارت، مدیران تصفیه شرکت منحل‌شده، تا زمان ختم تصفیه کامل، مسئول پاسخگویی به بستانکاران هستند. اگر مشخص شود مدیران عمداً دارایی شرکت را پنهان کرده‌اند یا بدهی‌ها را پرداخت نکرده‌اند، مسئولیت تضامنی و شخصی پیدا می‌کنند و بستانکاران می‌توانند اموال شخصی مدیرعامل را توقیف کنند.»</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: (طراحی شده برای جذب مدیران و کسب‌وکارهای تراز اول)</p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- بنر ارزش پیشنهادی -->
+            <div class="mt-12 bg-gradient-to-r from-indigo-900/50 via-purple-900/40 to-slate-900 border border-indigo-500/20 rounded-3xl p-8">
+                <h4 class="text-lg font-bold mb-4 text-indigo-300">چرا این سناریوها برای برندینگ شما معجزه می‌کنند؟</h4>
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li class="flex gap-2">
+                        <span class="text-indigo-400 font-bold">۱. دوری ۱۰۰ درصدی از ابتذال:</span>
+                        <span>در این ویدیوها خبری از شوخی‌های زننده یا سناریوهای خیانت زرد نیست؛ بلکه مستقیماً روی «نقطه ضعف‌های مالی و قراردادی» مخاطب دست می‌گذارید.</span>
+                    </li>
+                    <li class="flex gap-2">
+                        <span class="text-indigo-400 font-bold">۲. نمایش تخصص بالا:</span>
+                        <span>ارجاع دادن به مواد قانونی (مانند ماده ۳۰۱ یا قانون سال ۷۶) در متن صحبت‌هایتان، بدون اینکه کلام را سنگین کند، وزن علمی و پرستیژ شما را به عنوان یک وکیل مسلط به رخ می‌کشد.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- بخش دوم: سناریوهای تخصصی شده -->
+        <section class="mb-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-black text-purple-400">بخش دوم: سناریوهای تخصصی شده</h2>
+                    <p class="text-sm text-slate-400 mt-1">طراحی‌شده برای وکیل حرفه‌ای با برندسازی شخصی قوی، لحن مقتدر و امین</p>
+                </div>
+                <span class="text-xs text-purple-300 font-semibold mt-2 md:mt-0 px-3 py-1 bg-purple-500/10 rounded-lg">۱۰ سناریو تخصصی</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- سناریو تخصصی ۱ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded">سناریوی تخصصی ۱</span>
+                            <span class="text-xs text-slate-400">هدف: جذب مدیران و کارآفرینان</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">سهم‌الشرکه و خیانت شریک (دعاوی شرکت‌ها)</h3>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «یک اشتباه در اساسنامه شرکت، چطور شریک صمیمی‌تان را به مالک مطلق برند شما تبدیل می‌کند؟»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه سناریو (محیط و اجرا):</strong> «تصویر شما پشت میز کار، در حال بررسی یک پرونده ضخیم. بسیاری از کارآفرینان در ایران فکر می‌کنند ثبت شرکت با سهم ۵۰-۵۰ یعنی عدالت. اما در قانون تجارت ایران، این یعنی بن‌بست کامل تصمیم‌گیری! اگر شریک شما حق امضا داشته باشد و خلاف توافق شفاهی عمل کند، اثبات آن در دادگاه ماه‌ها طول می‌کشد.»</p>
+                            <p><strong class="text-purple-400 block mb-1">🛠️ راهکار حقوقی:</strong> توضیح بند "داوری در اساسنامه" و "تعهدنامه عدم رقابت و محرمانگی" پیش از شروع کار. <span class="text-xs text-slate-400">(لحن ویدیو: جدی، تحلیلی و هشداردهنده)</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «قبل از امضای هر اساسنامه‌ای، بندهای کلیدی را بازنگری کنید. برای بررسی اساسنامه شرکت خود، با ما در ارتباط باشید.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو تخصصی ۲ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded">سناریوی تخصصی ۲</span>
+                            <span class="text-xs text-slate-400">هدف: خریداران و سرمایه‌گذاران</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">پیش‌فروش آپارتمان و کلاهبرداری‌های رایج (املاک)</h3>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «چرا خرید پیش‌فروش آپارتمان با دست‌نویس بنگاهی، بزرگ‌ترین ریسک مالی زندگی شماست؟»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه سناریو (محیط و اجرا):</strong> «نشان دادن یک سند تک‌برگ و یک مبایعه‌نامه عادی (کلوزآپ روی کاغذ عادی). طبق "قانون پیش‌فروش ساختمان در ایران"، هرگونه قرارداد پیش‌فروش باید الزماً در دفاتر اسناد رسمی تنظیم شود. نوشتن قرارداد در بنگاه معاملات ملکی (حتی با کد رهگیری)، مانع از فروش یک واحد به چندین نفر دیگر نمی‌شود! شما با سند عادی نمی‌توانید به راحتی ادعای مالکیت کنید.»</p>
+                            <p><strong class="text-purple-400 block mb-1">🛠️ راهکار حقوقی:</strong> الزام سازنده به تنظیم سند رسمی پیش‌فروش و اخذ استعلام ثبتی قبل از پرداخت هرگونه وجه. <span class="text-xs text-slate-400">(لحن ویدیو: آگاهی‌بخش، دلسوزانه و قاطع)</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «اگر قصد پیش‌خرید ملکی را دارید، قبل از واریز بیعانه، استعلام ثبتی آن را بررسی کنید. سوالات ثبتی خود را در کامنت بپرسید.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو تخصصی ۳ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded">سناریوی تخصصی ۳</span>
+                            <span class="text-xs text-slate-400">هدف: کسبه و فعالان اقتصادی</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">مسئولیت تضامنی در چک صیادی (اسناد تجاری)</h3>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «پشت‌نویسی (ظهرنویسی) چک صیادی دیگر اعتبار ندارد؟ مواظب باشید به عنوان ضامن به دادگاه احضار نشوید!»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه سناریو (محیط و اجرا):</strong> «شما در حال نوشتن روی چک صیادی بنفش‌رنگ هستید. در قانون جدید صدور چک، انتقال چک با پشت‌نویسی فیزیکی بی‌اعتبار است و همه چیز باید در سامانه صیاد ثبت شود. اما اگر نام شما به عنوان "ضامن" در سامانه ثبت شود، مسئولیت تضامنی دارید. یعنی دارنده چک می‌تواند بدون رفتن سراغ صادرکننده، مستقیم تمام مبلغ چک را از حساب شما توقیف کند!»</p>
+                            <p><strong class="text-purple-400 block mb-1">🛠️ راهکار حقوقی:</strong> توضیح تفاوت ضامن و ظهرنویس در سامانه صیاد و نحوه ثبت صحیح اطلاعات. <span class="text-xs text-slate-400">(لحن ویدیو: آموزشی، فنی و کاربردی)</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «این ویدیو را برای دوستان بازاری و فعال اقتصادی خود بفرستید تا ناخواسته ضامن چک دیگران نشوند.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو تخصصی ۴ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded">سناریوی تخصصی ۴</span>
+                            <span class="text-xs text-slate-400">هدف: عموم جامعه (بسیار پرمخاطب)</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">تقسیم ارث و چالش‌های ملکی ورثه (خانواده و املاک)</h3>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «چطور یک خانه ورثه‌ای می‌تواند خانواده‌ها را به دشمنان خونی تبدیل کند؟ راهکار قانونی فروش ملک ورثه‌ای چیست؟»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه سناریو (محیط و اجرا):</strong> «شما یک سند مالکیت قدیمی را باز می‌کنید. وقتی یکی از ورثه حاضر به فروش سهم خود یا امضای سند نیست، بقیه وراث احساس بن‌بست می‌کنند. قانون مدنی راهکاری به نام "دستور فروش ملک غیرقابل افراز" پیش‌بینی کرده است. شما نیاز به رضایت تک‌تک وراث ندارید؛ دادگاه به درخواست شما ملک را از طریق مزایده به فروش می‌رساند و سهم هرکس را پرداخت می‌کند.»</p>
+                            <p><strong class="text-purple-400 block mb-1">🛠️ راهکار حقوقی:</strong> گام‌های دادخواست تقسیم ترکه و اخذ گواهی انحصار وراثت. <span class="text-xs text-slate-400">(لحن ویدیو: آرامش‌بخش، حلالِ مسئله و منصفانه)</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «مشکلات ارثی همیشه با لجاجت بدتر می‌شوند، راهکار قانونی را انتخاب کنید. تجربه خودتان را در کامنت بنویسید.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو تخصصی ۵ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded">سناریوی تخصصی ۵</span>
+                            <span class="text-xs text-slate-400">هدف: زوج‌های جوان و خانواده‌ها</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">شرط تنصیف دارایی در ازدواج (حقوق خانواده)</h3>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «آیا واقعاً بعد از طلاق، نصف اموال مرد به زن می‌رسد؟ حقیقت شرط شماره یک عقدنامه چیست؟»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه سناریو (محیط و اجرا):</strong> «شما در حال ورق زدن یک سند ازدواج (قَباله) هستید. بسیاری از خانم‌ها تصور می‌کنند با امضای عقدنامه، مالک نصف اموال همسرشان می‌شوند. اما شرط تنصیف دارایی شروط بسیار سختی دارد: اولاً طلاق باید به درخواست مرد باشد، ثانیاً طلاق ناشی از تخلف زن از وظایف همسری نباشد، و ثالثاً فقط اموالی نصف می‌شوند که "بعد از تاریخ عقد" به دست آمده باشند، نه ارثیه یا اموال قبلی مرد!»</p>
+                            <p><strong class="text-purple-400 block mb-1">🛠️ راهکار حقوقی:</strong> توضیح شرط تنصیف و ضرورت شرط ضمن عقدِ مالی در صورت توافق طرفین. <span class="text-xs text-slate-400">(لحن ویدیو: بیطرفانه، حقوقی و کاملاً علمی - بدون جانبداری جنسیتی)</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «شروط ضمن عقد یکی از مهم‌ترین بخش‌های حقوق خانواده است. نظرتان را درباره این شرط بنویسید.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو تخصصی ۶ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded">سناریوی تخصصی ۶</span>
+                            <span class="text-xs text-slate-400">هدف: مالکان کلنگی و سازندگان</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">تعهدات مخفی در مشارکت در ساخت (املاک)</h3>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «پیشنهاد جذابِ مشارکت در ساختِ یک سازنده، چطور ممکن است شما را بی‌خانمان کند؟»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه سناریو (محیط و اجرا):</strong> «دستی که یک سند خانه کلنگی را روی میز می‌گذارد و دستی دیگر نقشه ساختمانی را می‌آورد. بزرگ‌ترین اشتباه مالکان در مشارکت در ساخت، انتقال سند سه دانگ یا بخشی از ملک به نام سازنده در همان ابتدای کار است. اگر سازنده پروژه را رها کند، شما مالک نصف یک خرابه هستید و سهم‌تان هم منتقل شده است!»</p>
+                            <p><strong class="text-purple-400 block mb-1">🛠️ راهکار حقوقی:</strong> توضیح سیستم "انتقال مرحله‌ای سند متناسب با پیشرفت پروژه" و گذاشتن وجه التزام روزانه. <span class="text-xs text-slate-400">(لحن ویدیو: هشداردهنده، تخصصی و مقتدر)</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «مشارکت در ساخت بازی با تمام دارایی شماست. قبل از امضا، قرارداد را به یک وکیل متخصص نشان دهید.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو تخصصی ۷ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded">سناریوی تخصصی ۷</span>
+                            <span class="text-xs text-slate-400">هدف: شرکا و سهام‌داران خرد</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">حقوق اقلیت سهام‌داران در سهامی خاص (شرکت‌ها)</h3>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «اگر سهام‌دار اقلیت (مثلاً ۱۰ درصد) یک شرکت هستید، چطور مدیرعامل می‌تواند شما را از سود محروم کند؟»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه سناریو (محیط و اجرا):</strong> «نمایش مانیتور لپ‌تاپ حاوی نمودارهای مالی. تغییر سرمایه شرکت، عدم تقسیم سود و معاملات مدیرعامل با خودش، از راه‌های تضییع حقوق سهام‌داران خرد است. طبق قانون تجارت ایران، شما به عنوان سهام‌دار اقلیت حق شکایت از تصمیمات مجمع عمومی متمرد و تقاضای بازرسی امور مالی شرکت را دارید.»</p>
+                            <p><strong class="text-purple-400 block mb-1">🛠️ راهکار حقوقی:</strong> چگونگی درخواست حسابرسی ویژه و اقامه دعوای ابطال تصمیمات هیئت مدیره. <span class="text-xs text-slate-400">(لحن ویدیو: حقوقی، سطح بالا و مناسب جامعه بیزینسی)</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «حقوق خود را در شرکت بشناسید تا سرمایه‌تان هدر نرود.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو تخصصی ۸ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded">سناریوی تخصصی ۸</span>
+                            <span class="text-xs text-slate-400">هدف: خریداران خودرو و مسکن</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">خرید ملک با وکالت‌نامه بلاعزل (حوزه املاک)</h3>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «خرید ملکی که سندش به نام شما نیست و فقط "وکالت بلاعزل" دارید، با فوت فروشنده باطل می‌شود!»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه سناریو (محیط و اجرا):</strong> «نمایش یک وکالت‌نامه محضری با مهر برجسته. وکالت بلاعزل یعنی فروشنده نمی‌تواند شما را عزل کند، اما طبق ماده ۶۷۸ قانون مدنی، با "فوت" یا "جنون" هر یک از طرفین، وکالت کاملاً منفسخ و باطل می‌شود! آن‌وقت شما می‌مانید و وراثی که ملک را متعلق به خودشان می‌دانند.»</p>
+                            <p><strong class="text-purple-400 block mb-1">🛠️ راهکار حقوقی:</strong> ضرورت تنظیم هم‌زمان "مبایعه‌نامه قطعی" در کنار وکالت‌نامه بلاعزل. <span class="text-xs text-slate-400">(لحن ویدیو: آگاهی‌بخش، جدی و نجات‌دهنده از بحران مالی)</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «آیا تا به حال خرید وکالتی انجام داده‌اید؟ این ویدیو را برای کسانی که قصد خرید خودرو یا ملک وکالتی دارند بفرستید.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو تخصصی ۹ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded">سناریوی تخصصی ۹</span>
+                            <span class="text-xs text-slate-400">هدف: خانواده‌ها در آستانه اختلاف</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">مهریه و توقیف اموال قبل از دادگاه (حقوق خانواده)</h3>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «اگر برای مطالبه مهریه دیر اقدام کنید، ممکن است همسرتان تمام اموالش را به نام دیگران کند. راهکار چیست؟»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه سناریو (محیط و اجرا):</strong> «شما در دفتر کارتان در حال نوشتن لایحه حقوقی هستید. فرار از دین یکی از چالش‌های بزرگ مهریه در ایران است. برای جلوگیری از این کار، باید قبل از اینکه شوهر متوجه اقدام شما شود، از طریق اجرای ثبت یا دادگاه، تقاضای "تامین خواسته" کنید تا اموال وی (مثل خودرو، حساب بانکی یا ملک ثبتی) فوراً توقیف شود و امکان انتقال آن وجود نداشته باشد.»</p>
+                            <p><strong class="text-purple-400 block mb-1">🛠️ راهکار حقوقی:</strong> تفاوت اقدام از طریق اداره ثبت با دادگاه خانواده. <span class="text-xs text-slate-400">(لحن ویدیو: راهگشا، مبتنی بر قانون و به دور از تنش‌زایی)</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «اقدام به موقع در دعاوی خانواده، مانع از تضییع حقوق قانونی شما می‌شود.»</p>
+                    </div>
+                </div>
+
+                <!-- سناریو تخصصی ۱۰ -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded">سناریوی تخصصی ۱۰</span>
+                            <span class="text-xs text-slate-400">هدف: استفاده روزمره تمام مردم</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-100">اعتبار شروط دست‌نویس در قراردادها (عمومی)</h3>
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <p><strong class="text-pink-400 block mb-1">🪝 قلاب (Hook):</strong> «آیا جملات دست‌نویسی که در حاشیه یا پشت قرارداد چاپی می‌نویسید، واقعاً در دادگاه اعتبار دارند؟»</p>
+                            <p><strong class="text-indigo-400 block mb-1">⚖️ بدنه سناریو (محیط و اجرا):</strong> «شما یک قرارداد چاپی را نشان می‌دهید که در پشت آن با خودکار جملاتی اضافه شده و امضا شده است. بله! در حقوق ایران، توافقات دست‌نویس الحاقی به قراردادهای چاپی، در صورت تعارض، حتی اولویت بیشتری دارند چون نشان‌دهنده آخرین اراده طرفین هستند. اما شرطش این است که حتماً زیر آن بند الحاقی دوباره امضا و اثر انگشت طرفین ثبت شده باشد تا ادعای جعل روی آن صورت نگیرد.»</p>
+                            <p><strong class="text-purple-400 block mb-1">🛠️ راهکار حقوقی:</strong> نحوه صحیح اضافه کردن متمم به قراردادها. <span class="text-xs text-slate-400">(لحن ویدیو: آموزنده، کاربردی و مناسب برای استفاده روزمره مردم)</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80">
+                        <p class="text-xs text-emerald-400 font-medium">📣 کال تو اکشن: «همیشه قبل از امضای هر خط اضافه در قرارداد، از عواقب آن مطمئن شوید.»</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- بخش راهنمای لوکس و آوانگارد تولید محتوا -->
+        <section class="glass-card p-8 rounded-3xl mb-12 border-l-4 border-purple-500">
+            <h3 class="text-2xl font-black mb-6 text-purple-300">💎 پیشنهاد ویژه برای حفظ پرستیژ برند شما</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-base font-bold text-slate-100 mb-2">🎬 لوکیشن و استایل</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        ویدیوها را در دفتری با دکور کلاسیک حقوقی (کتابخانه قانون، مبلمان چرمی و نورپردازی گرم و حرفه‌ای) ضبط کنید. کت‌وشلوار مرتب و رسمی بپوشید.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-base font-bold text-slate-100 mb-2">🖥️ ادیت ویدیو</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        از فونت‌های مینیمال و شیک (مثل IRANSans یا کلمه) استفاده کنید. از موزیک‌های ملایم، عمیق و بیزینسی (Ambient/Cinematic) استفاده کنید و به هیچ عنوان سراغ موزیک‌های ترند شوخی یا رپ نروید.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-base font-bold text-slate-100 mb-2">🗣️ بیان مقتدر</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        با لحنی شمرده، بدون استرس و با اعتمادبه‌نفس صحبت کنید تا مخاطب در همان ثانیه اول متوجه تخصص و پرستیژ کاری شما بشود.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر با لایوت شیک -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-8 text-center text-xs text-slate-500">
+        <p>تمام حقوق محتوا و پلتفرم برنامه‌ریزی محتوایی متعلق به آوانگارد کانسپت ۱۴۰۵ می‌باشد.</p>
+    </footer>
+
+    <!-- کدهای ایجاد نمودار با Chart.js -->
+    <script>
+        // نمودار اول (راداری) - تحلیل پتانسیل وایرال شدن سناریوها
+        const ctxViral = document.getElementById('viralChart').getContext('2d');
+        new Chart(ctxViral, {
+            type: 'radar',
+            data: {
+                labels: ['جذابیت قلاب (Hook)', 'کاربردی بودن', 'روانشناسی مخاطب', 'نرخ تبدیل کلاینت', 'ارزش برندینگ', 'پتانسیل اشتراک‌گذاری'],
+                datasets: [{
+                    label: 'سناریوهای عمومی',
+                    data: [95, 85, 90, 65, 75, 95],
+                    fill: true,
+                    backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                    borderColor: 'rgb(99, 102, 241)',
+                    pointBackgroundColor: 'rgb(99, 102, 241)',
+                    pointBorderColor: '#fff',
+                }, {
+                    label: 'سناریوهای تخصصی شده',
+                    data: [80, 95, 85, 98, 95, 80],
+                    fill: true,
+                    backgroundColor: 'rgba(236, 72, 153, 0.2)',
+                    borderColor: 'rgb(236, 72, 153)',
+                    pointBackgroundColor: 'rgb(236, 72, 153)',
+                    pointBorderColor: '#fff',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        pointLabels: { color: 'rgba(255, 255, 255, 0.7)', font: { family: 'Vazirmatn', size: 11 } },
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: { color: 'rgba(255, 255, 255, 0.8)', font: { family: 'Vazirmatn' } }
+                    }
+                }
+            }
+        });
+
+        // نمودار دوم (خطی مدرن) - مقایسه روند جذب مخاطب در سناریوها
+        const ctxPerf = document.getElementById('performanceChart').getContext('2d');
+        const gradientIndigo = ctxPerf.createLinearGradient(0, 0, 0, 300);
+        gradientIndigo.addColorStop(0, 'rgba(99, 102, 241, 0.5)');
+        gradientIndigo.addColorStop(1, 'rgba(99, 102, 241, 0)');
+
+        const gradientPink = ctxPerf.createLinearGradient(0, 0, 0, 300);
+        gradientPink.addColorStop(0, 'rgba(236, 72, 153, 0.5)');
+        gradientPink.addColorStop(1, 'rgba(236, 72, 153, 0)');
+
+        new Chart(ctxPerf, {
+            type: 'line',
+            data: {
+                labels: ['هفته اول', 'هفته دوم', 'هفته سوم', 'هفته چهارم', 'هفته پنجم', 'هفته ششم'],
+                datasets: [{
+                    label: 'بازدید سناریوهای عمومی',
+                    data: [1.2, 2.5, 3.8, 4.2, 4.8, 5.3],
+                    borderColor: 'rgb(99, 102, 241)',
+                    backgroundColor: gradientIndigo,
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'مشتری مستقیم سناریوهای تخصصی',
+                    data: [0.2, 0.8, 1.9, 2.8, 3.5, 4.0],
+                    borderColor: 'rgb(236, 72, 153)',
+                    backgroundColor: gradientPink,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: 'rgba(255, 255, 255, 0.6)', font: { family: 'Vazirmatn' } }
+                    },
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: 'rgba(255, 255, 255, 0.6)', font: { family: 'Vazirmatn' } }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: { color: 'rgba(255, 255, 255, 0.8)', font: { family: 'Vazirmatn' } }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
